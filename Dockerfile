@@ -8,13 +8,13 @@ RUN mkdir -p "$CATALINA_HOME"
 
 ADD packages/mariadb-java-client-2.7.9.jar /usr/local/openjdk-8/lib/
 ADD packages/mariadb-java-client-2.7.9.jar /usr/local/tomcat/lib/
-COPY packages/apache-tomcat-${TOMCAT_VERSION}.tar.gz ${CATALINA_HOME}
+# Tomcat 배포본은 저장소에 두지 않고 Apache 공식 archive에서 받습니다.
+ADD https://archive.apache.org/dist/tomcat/tomcat-8/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz ${CATALINA_HOME}/
 
 WORKDIR ${CATALINA_HOME}
 
 RUN apt-get install -y wget
 
-#RUN wget https://dlcdn.apache.org/tomcat/tomcat-8/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz;
 RUN tar -xf "apache-tomcat-${TOMCAT_VERSION}.tar.gz"  --strip-components=1;
 
 RUN find . -name "*.bat" -exec rm -rf {} \;

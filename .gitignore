@@ -1,0 +1,13 @@
+# Maven / Java build output
+target/
+*.class
+*.war
+*.jar
+!packages/*.jar
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
